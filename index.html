@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>True Stacy | $TRUE | Solana</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --cream: #f5f0e8;
+  --warm-white: #faf8f3;
+  --gold: #c9a84c;
+  --gold-light: #e8c96a;
+  --dark: #0d0c0a;
+  --charcoal: #161410;
+  --mid: #2e2c28;
+  --muted: rgba(245,240,232,0.55);
+  --border: rgba(201,168,76,0.28);
+}
+html { scroll-behavior: smooth; }
+body { background: var(--dark); color: var(--cream); font-family: 'Space Mono', monospace; overflow-x: hidden; cursor: none; }
+
+/* CURSOR */
+.cursor { position: fixed; width: 20px; height: 20px; border: 1.5px solid var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform 0.12s ease, background 0.15s; }
+.cursor-dot { position: fixed; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: flex; align-items: center; justify-content: space-between; padding: 18px 52px; background: linear-gradient(180deg,rgba(13,12,10,0.96) 0%,transparent 100%); border-bottom: 1px solid rgba(201,168,76,0.12); backdrop-filter: blur(6px); }
+.nav-brand { display: flex; align-items: center; gap: 13px; text-decoration: none; }
+.nav-logo-wrap { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold); overflow: hidden; box-shadow: 0 0 18px rgba(201,168,76,0.35); }
+.nav-logo-wrap img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(15%); }
+.nav-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.06em; }
+.nav-title { color: var(--gold); }
+.nav-links { display: flex; align-items: center; gap: 34px; list-style: none; }
+.nav-links a { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-cta { border: 1px solid var(--gold) !important; color: var(--gold) !important; padding: 8px 20px; border-radius: 2px; transition: background 0.2s, color 0.2s !important; }
+.nav-cta:hover { background: var(--gold) !important; color: var(--dark) !important; }
+
+/* HERO */
+#hero { position: relative; min-height: 100vh; display: flex; align-items: flex-end; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: url('stacy.jpg') center 20% / cover no-repeat; filter: grayscale(10%) contrast(1.06); transform: scale(1.05); animation: hZoom 20s ease-in-out infinite alternate; }
+@keyframes hZoom { 0%{transform:scale(1.05)} 100%{transform:scale(1.12)} }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(13,12,10,0.97) 0%, rgba(13,12,10,0.6) 30%, rgba(13,12,10,0.15) 58%, rgba(13,12,10,0.45) 100%), linear-gradient(90deg, rgba(13,12,10,0.65) 0%, transparent 55%); }
+.grain { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0.035; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 180px 180px; }
+.hero-content { position: relative; z-index: 10; padding: 0 52px 88px; max-width: 840px; }
+.hero-eyebrow { font-size: 0.62rem; letter-spacing: 0.38em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; display: flex; align-items: center; gap: 14px; }
+.hero-eyebrow::before { content:''; display:block; width:40px; height:1px; background:var(--gold); }
+.hero-title { font-family: 'Playfair Display', serif; font-size: clamp(4.2rem, 9.5vw, 9.5rem); font-weight: 900; line-height: 0.9; letter-spacing: -0.02em; color: var(--warm-white); }
+.hero-title .it { font-style: italic; color: var(--gold); }
+.hero-title .tick { font-family: 'Bebas Neue', sans-serif; font-style: normal; font-size: clamp(2.8rem, 5.5vw, 6rem); color: var(--gold); letter-spacing: 0.08em; display: block; margin-top: 4px; }
+.hero-sub { margin-top: 28px; font-size: 0.78rem; line-height: 1.85; color: var(--muted); max-width: 450px; letter-spacing: 0.03em; }
+.hero-actions { display: flex; align-items: center; gap: 14px; margin-top: 38px; flex-wrap: wrap; }
+.btn-primary { background: var(--gold); color: var(--dark); border: none; padding: 14px 36px; font-family: 'Space Mono', monospace; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; border-radius: 2px; text-decoration: none; transition: background 0.2s, transform 0.15s; display: inline-block; }
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-secondary { background: transparent; color: var(--cream); border: 1px solid rgba(245,240,232,0.28); padding: 13px 32px; font-family: 'Space Mono', monospace; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; border-radius: 2px; text-decoration: none; transition: border-color 0.2s, color 0.2s, transform 0.15s; display: inline-block; }
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+.ca-badge { margin-top: 36px; display: inline-flex; align-items: center; gap: 12px; background: rgba(201,168,76,0.07); border: 1px solid var(--border); padding: 10px 18px; border-radius: 2px; flex-wrap: wrap; }
+.ca-label { font-size: 0.58rem; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; }
+.ca-addr { font-size: 0.6rem; color: var(--muted); letter-spacing: 0.04em; word-break: break-all; }
+.ca-copy { background: none; border: 1px solid var(--border); color: var(--gold); font-family: 'Space Mono', monospace; font-size: 0.62rem; letter-spacing: 0.1em; padding: 5px 12px; border-radius: 2px; cursor: none; transition: background 0.2s; white-space: nowrap; }
+.ca-copy:hover { background: rgba(201,168,76,0.15); }
+.scroll-hint { position: absolute; bottom: 38px; right: 52px; z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0.4; }
+.scroll-hint span { font-size: 0.52rem; letter-spacing: 0.28em; text-transform: uppercase; writing-mode: vertical-rl; }
+.scroll-line { width: 1px; height: 60px; background: linear-gradient(180deg, var(--gold), transparent); animation: sPulse 2.2s ease-in-out infinite; }
+@keyframes sPulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+/* TICKER */
+.ticker-wrap { background: var(--gold); overflow: hidden; padding: 11px 0; white-space: nowrap; }
+.ticker-inner { display: inline-flex; animation: tRoll 22s linear infinite; }
+.ticker-inner span { font-family: 'Bebas Neue', sans-serif; font-size: 1.05rem; letter-spacing: 0.15em; color: var(--dark); padding: 0 22px; }
+.ticker-inner .sep { color: rgba(13,12,10,0.3); }
+@keyframes tRoll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+/* SECTIONS */
+section { position: relative; padding: 100px 52px; }
+.section-label { font-size: 0.6rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+.section-label::before { content:''; display:block; width:28px; height:1px; background:var(--gold); }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4.5vw, 3.8rem); font-weight: 800; line-height: 1.08; margin-bottom: 20px; }
+.section-title em { font-style: italic; color: var(--gold); }
+
+/* ABOUT */
+#about { background: var(--charcoal); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1100px; margin: 0 auto; }
+.about-img-wrap { position: relative; }
+.about-img-frame { position: relative; border: 1px solid var(--border); overflow: hidden; }
+.about-img-frame::before { content:''; position:absolute; top:-14px; left:-14px; right:14px; bottom:14px; border:1px solid rgba(201,168,76,0.18); z-index:0; pointer-events:none; }
+.about-img-frame img { width:100%; display:block; filter:grayscale(25%) contrast(1.06) sepia(6%); position:relative; z-index:1; }
+.about-tag { position:absolute; bottom:-18px; right:-18px; background:var(--gold); color:var(--dark); font-family:'Bebas Neue',sans-serif; font-size:1.35rem; letter-spacing:0.1em; padding:10px 20px; z-index:2; }
+.about-text p { font-size:0.8rem; line-height:1.9; color:var(--muted); margin-bottom:18px; letter-spacing:0.03em; }
+.about-text p strong { color:var(--cream); font-weight:700; }
+.stat-row { display:flex; gap:36px; margin-top:34px; padding-top:34px; border-top:1px solid var(--border); }
+.stat { display:flex; flex-direction:column; gap:4px; }
+.stat-num { font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:var(--gold); line-height:1; }
+.stat-lbl { font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); }
+
+/* TOKENOMICS */
+#tokenomics { background: var(--dark); }
+.tok-inner { max-width: 1100px; margin: 0 auto; }
+.tok-header { text-align: center; margin-bottom: 64px; }
+.tok-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(201,168,76,0.12); border: 1px solid var(--border); }
+.tok-card { background: var(--charcoal); padding: 44px 36px; transition: background 0.25s; position: relative; overflow: hidden; }
+.tok-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); transform:scaleX(0); transition:transform 0.4s; }
+.tok-card:hover { background: rgba(201,168,76,0.05); }
+.tok-card:hover::before { transform: scaleX(1); }
+.tok-icon { font-size: 2rem; margin-bottom: 18px; }
+.tok-num { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900; color: var(--gold); margin-bottom: 6px; line-height: 1; }
+.tok-name { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream); margin-bottom: 12px; }
+.tok-desc { font-size: 0.7rem; line-height: 1.75; color: var(--muted); }
+
+/* HOW TO BUY */
+#buy { background: var(--charcoal); }
+.buy-inner { max-width: 860px; margin: 0 auto; }
+.steps { display: flex; flex-direction: column; }
+.step { display: grid; grid-template-columns: 76px 1fr; gap: 30px; align-items: start; padding: 34px 0; border-bottom: 1px solid var(--border); }
+.step:last-child { border-bottom: none; }
+.step-num { font-family: 'Bebas Neue', sans-serif; font-size: 4.2rem; line-height: 1; color: rgba(201,168,76,0.18); transition: color 0.3s; }
+.step:hover .step-num { color: var(--gold); }
+.step-body h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 10px; margin-top: 10px; }
+.step-body p { font-size: 0.74rem; line-height: 1.85; color: var(--muted); }
+.step-body code { display:inline-block; background:rgba(201,168,76,0.08); border:1px solid var(--border); color:var(--gold); font-size:0.62rem; letter-spacing:0.04em; padding:7px 14px; border-radius:2px; margin-top:10px; word-break:break-all; font-family:'Space Mono',monospace; }
+
+/* COMMUNITY */
+#community { background: var(--dark); text-align: center; }
+.community-inner { max-width: 820px; margin: 0 auto; }
+.social-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 50px; }
+.social-card { border: 1px solid var(--border); padding: 40px 22px; text-decoration: none; color: var(--cream); display: flex; flex-direction: column; align-items: center; gap: 14px; transition: border-color 0.25s, background 0.25s, transform 0.2s; position: relative; overflow: hidden; }
+.social-card::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(201,168,76,0.07) 0%,transparent 100%); opacity:0; transition:opacity 0.3s; }
+.social-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+.social-card:hover::after { opacity: 1; }
+.social-icon { font-size: 2.1rem; }
+.social-name { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.social-sub { font-size: 0.65rem; color: var(--muted); }
+.quote-block { margin-top: 58px; padding: 44px; border: 1px solid var(--border); background: rgba(201,168,76,0.04); }
+.quote-text { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 700; font-style: italic; margin-bottom: 12px; }
+.quote-attr { font-size: 0.65rem; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; }
+
+/* FOOTER */
+footer { background: var(--charcoal); border-top: 1px solid var(--border); padding: 48px 52px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+.footer-brand { display: flex; align-items: center; gap: 12px; }
+.footer-logo { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); overflow: hidden; }
+.footer-logo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(30%); }
+.footer-name { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; }
+.footer-name span { color: var(--gold); }
+.footer-legal { font-size: 0.58rem; letter-spacing: 0.08em; color: var(--muted); text-align: center; line-height: 1.7; }
+.footer-chain { font-size: 0.6rem; letter-spacing: 0.18em; color: var(--gold); text-transform: uppercase; text-align: right; line-height: 1.8; }
+
+/* FAB */
+.fab { position: fixed; bottom: 30px; right: 34px; z-index: 300; background: var(--gold); color: var(--dark); border: none; padding: 13px 26px; font-family: 'Space Mono', monospace; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; border-radius: 2px; text-decoration: none; box-shadow: 0 8px 30px rgba(201,168,76,0.38); transition: transform 0.15s, background 0.15s, box-shadow 0.15s; cursor: none; display: flex; align-items: center; gap: 8px; }
+.fab:hover { background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(201,168,76,0.55); }
+.fab-dot { width: 7px; height: 7px; background: var(--dark); border-radius: 50%; animation: fPulse 1.5s ease-in-out infinite; }
+@keyframes fPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.45;transform:scale(0.65)} }
+
+/* TOAST */
+.toast { position: fixed; bottom: 88px; right: 34px; z-index: 1000; background: var(--charcoal); border: 1px solid var(--gold); color: var(--gold); font-family: 'Space Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em; padding: 10px 18px; border-radius: 2px; transform: translateY(16px); opacity: 0; transition: all 0.3s; pointer-events: none; }
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* FADE UP */
+.fade-up { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media(max-width:900px) {
+  nav { padding: 14px 22px; }
+  .nav-links { display: none; }
+  section { padding: 64px 22px; }
+  .hero-content { padding: 0 22px 72px; }
+  .about-grid, .tok-grid, .social-grid { grid-template-columns: 1fr; }
+  .about-grid { gap: 36px; }
+  footer { padding: 30px 22px; flex-direction: column; align-items: flex-start; }
+  .scroll-hint { display: none; }
+  .fab { bottom: 20px; right: 20px; }
+  .toast { right: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="toast" id="toast">✓ Address copied!</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-logo-wrap"><img src="stacy.jpg" alt="True Stacy"></div>
+    <div class="nav-title">True <span>Stacy</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#tokenomics">Tokenomics</a></li>
+    <li><a href="#buy">How to Buy</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="https://raydium.io/swap/?inputCurrency=sol&outputCurrency=GBjRHbuTzJF2qMkemwY9uWhvs8r9uYqL4bxKheEtpump" target="_blank" class="nav-cta">Buy $TRUE</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="grain"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Solana &nbsp;·&nbsp; Meme Culture &nbsp;·&nbsp; Authenticity</div>
+    <h1 class="hero-title">
+      True<br>
+      <span class="it">Stacy</span>
+      <span class="tick">$TRUE</span>
+    </h1>
+    <p class="hero-sub">The most authentic character on Solana. Real vibes, real community, real momentum. Stacy doesn't chase the wave — she <em>is</em> the wave.</p>
+    <div class="hero-actions">
+      <a href="https://raydium.io/swap/?inputCurrency=sol&outputCurrency=GBjRHbuTzJF2qMkemwY9uWhvs8r9uYqL4bxKheEtpump" target="_blank" class="btn-primary">Buy $TRUE Now</a>
+      <a href="#about" class="btn-secondary">Learn More</a>
+    </div>
+    <div class="ca-badge">
+      <span class="ca-label">CA</span>
+      <span class="ca-addr">GBjRHbuTzJF2qMkemwY9uWhvs8r9uYqL4bxKheEtpump</span>
+      <button class="ca-copy" onclick="copyCA()">Copy</button>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- TICKER TAPE -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap fade-up">
+      <div class="about-img-frame">
+        <img src="stacy.jpg" alt="True Stacy on Solana">
+        <div class="about-tag">EST. 2026</div>
+      </div>
+    </div>
+    <div class="about-text fade-up">
+      <div class="section-label">The Story</div>
+      <h2 class="section-title">Who is<br><em>True Stacy?</em></h2>
+      <p>She's not just a token — she's an attitude. <strong>True Stacy</strong> represents the real ones: the beach-side dreamers, the bold movers, the people who stay authentic while the noise fades away.</p>
+      <p>Built on <strong>Solana</strong> for lightning-fast, near-zero fee transactions. $TRUE is for a community that values genuine energy over manufactured hype. No rugs. No empty promises.</p>
+      <p>The image says everything — <strong>cool, collected, unbothered.</strong> That's the $TRUE energy. Join the movement before everyone else figures it out.</p>
+      <div class="stat-row">
+        <div class="stat"><span class="stat-num">1B</span><span class="stat-lbl">Supply</span></div>
+        <div class="stat"><span class="stat-num">0%</span><span class="stat-lbl">Tax</span></div>
+        <div class="stat"><span class="stat-num">SOL</span><span class="stat-lbl">Network</span></div>
+        <div class="stat"><span class="stat-num">∞</span><span class="stat-lbl">Vibes</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOKENOMICS -->
+<section id="tokenomics">
+  <div class="tok-inner">
+    <div class="tok-header fade-up">
+      <div class="section-label" style="justify-content:center">By The Numbers</div>
+      <h2 class="section-title" style="text-align:center">Token<em>omics</em></h2>
+      <p style="font-size:0.76rem;color:var(--muted);max-width:480px;margin:0 auto;line-height:1.85;">Simple. Fair. Community-first. The $TRUE tokenomics are built for longevity and maximum holder benefit.</p>
+    </div>
+    <div class="tok-grid fade-up">
+      <div class="tok-card">
+        <div class="tok-icon">🌊</div>
+        <div class="tok-num">1B</div>
+        <div class="tok-name">Total Supply</div>
+        <div class="tok-desc">One billion $TRUE tokens. Fixed supply, no minting. Fully transparent and immutable on-chain.</div>
+      </div>
+      <div class="tok-card">
+        <div class="tok-icon">🔥</div>
+        <div class="tok-num">0%</div>
+        <div class="tok-name">Buy / Sell Tax</div>
+        <div class="tok-desc">Zero tax on all transactions. Buy and sell freely — no hidden fees eating into your gains.</div>
+      </div>
+      <div class="tok-card">
+        <div class="tok-icon">💧</div>
+        <div class="tok-num">100%</div>
+        <div class="tok-name">LP Burned</div>
+        <div class="tok-desc">Liquidity fully burned. No rug possible. The pool is permanent and trustless by design.</div>
+      </div>
+      <div class="tok-card">
+        <div class="tok-icon">👥</div>
+        <div class="tok-num">95%</div>
+        <div class="tok-name">Community</div>
+        <div class="tok-desc">Vast majority belongs to the open market. Fair launch with no presale and no team allocation.</div>
+      </div>
+      <div class="tok-card">
+        <div class="tok-icon">🎯</div>
+        <div class="tok-num">5%</div>
+        <div class="tok-name">Treasury</div>
+        <div class="tok-desc">Reserved for marketing, CEX listings, and ecosystem development — all fully transparent spending.</div>
+      </div>
+      <div class="tok-card">
+        <div class="tok-icon">⚡</div>
+        <div class="tok-num">SOL</div>
+        <div class="tok-name">Blockchain</div>
+        <div class="tok-desc">Built on Solana for sub-second finality and near-zero gas fees. The fastest L1 for culture.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO BUY -->
+<section id="buy">
+  <div class="buy-inner">
+    <div class="fade-up" style="margin-bottom:56px;">
+      <div class="section-label">Get In</div>
+      <h2 class="section-title">How to<br><em>Buy $TRUE</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step fade-up">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>Get a Solana Wallet</h3>
+          <p>Download <strong>Phantom</strong> or <strong>Solflare</strong>. Create your wallet and securely save your seed phrase. Never share it with anyone — not even us.</p>
+        </div>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>Fund with SOL</h3>
+          <p>Buy SOL from Coinbase, Binance, or Kraken and send it to your wallet. You'll need SOL for the swap and a small amount for transaction fees.</p>
+        </div>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>Go to Raydium or Jupiter</h3>
+          <p>Head to <strong>raydium.io</strong> or <strong>jup.ag</strong> and connect your Solana wallet. These are the leading DEXes with best liquidity on Solana.</p>
+        </div>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h3>Paste the Contract Address</h3>
+          <p>Search for $TRUE using the official contract address below. Always verify — beware of impostors.</p>
+          <code>GBjRHbuTzJF2qMkemwY9uWhvs8r9uYqL4bxKheEtpump</code>
+        </div>
+      </div>
+      <div class="step fade-up">
+        <div class="step-num">05</div>
+        <div class="step-body">
+          <h3>Swap &amp; Hold</h3>
+          <p>Set slippage to 1–3%, confirm the swap, and welcome to the family. You are now officially a True Stacy holder. Diamond hands only. 💎</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="community-inner">
+    <div class="fade-up">
+      <div class="section-label" style="justify-content:center">Connect</div>
+      <h2 class="section-title">Join the<br><em>Movement</em></h2>
+      <p style="font-size:0.76rem;color:var(--muted);line-height:1.85;max-width:460px;margin:0 auto;">Built by the community, for the community. Follow, share the vibe, and help spread the word.</p>
+    </div>
+    <div class="social-grid fade-up">
+      <a href="https://twitter.com/search?q=%24TRUE+solana" target="_blank" class="social-card">
+        <div class="social-icon">𝕏</div>
+        <div class="social-name">Twitter / X</div>
+        <div class="social-sub">Follow for alpha &amp; updates</div>
+      </a>
+      <a href="https://t.me/" target="_blank" class="social-card">
+        <div class="social-icon">✈️</div>
+        <div class="social-name">Telegram</div>
+        <div class="social-sub">Join the inner circle</div>
+      </a>
+      <a href="https://dexscreener.com/solana/GBjRHbuTzJF2qMkemwY9uWhvs8r9uYqL4bxKheEtpump" target="_blank" class="social-card">
+        <div class="social-icon">📈</div>
+        <div class="social-name">DexScreener</div>
+        <div class="social-sub">Track the chart live</div>
+      </a>
+    </div>
+    <div class="quote-block fade-up">
+      <div class="quote-text">"Stay True. Stay Stacy."</div>
+      <div class="quote-attr">— The $TRUE Manifesto</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="footer-logo"><img src="stacy.jpg" alt="True Stacy"></div>
+    <div class="footer-name">True <span>Stacy</span> &nbsp;·&nbsp; $TRUE</div>
+  </div>
+  <div class="footer-legal">
+    $TRUE is a meme token with no intrinsic value or financial return expectation.<br>
+    Not financial advice. Always do your own research. Trade responsibly.
+  </div>
+  <div class="footer-chain">Built on<br>⚡ Solana</div>
+</footer>
+
+<!-- FAB -->
+<a href="https://raydium.io/swap/?inputCurrency=sol&outputCurrency=GBjRHbuTzJF2qMkemwY9uWhvs8r9uYqL4bxKheEtpump" target="_blank" class="fab">
+  <div class="fab-dot"></div>Buy $TRUE
+</a>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+const dot = document.getElementById('cursorDot');
+let mx=0, my=0, cx=0, cy=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; dot.style.left=mx+'px'; dot.style.top=my+'px'; });
+(function animC() { cx+=(mx-cx)*0.16; cy+=(my-cy)*0.16; cursor.style.left=cx+'px'; cursor.style.top=cy+'px'; requestAnimationFrame(animC); })();
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', ()=>{ cursor.style.transform='translate(-50%,-50%) scale(1.8)'; cursor.style.background='rgba(201,168,76,0.12)'; });
+  el.addEventListener('mouseleave', ()=>{ cursor.style.transform='translate(-50%,-50%) scale(1)'; cursor.style.background='transparent'; });
+});
+
+// Ticker
+const ticker = document.getElementById('ticker');
+const items = ['TRUE STACY','$TRUE','SOLANA','BUY NOW','DIAMOND HANDS','TO THE MOON','REAL ONES ONLY','GBjRHbuTzJF2qMkemwY9uWhvs8r9uYqL4bxKheEtpump'];
+let h = '';
+[...items,...items].forEach(t => { h += `<span>${t}</span><span class="sep"> ✦ </span>`; });
+ticker.innerHTML = h + h;
+
+// Copy CA
+function copyCA() {
+  navigator.clipboard.writeText('GBjRHbuTzJF2qMkemwY9uWhvs8r9uYqL4bxKheEtpump').then(()=>{
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 2200);
+  });
+}
+
+// Scroll fade
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach((el,i) => {
+  el.style.transitionDelay = (i%4 * 0.1)+'s';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
